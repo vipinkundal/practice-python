@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice Lab</title>
+  <link rel="stylesheet" href="/style.css?v=coaching">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><strong>Practice Lab</strong><small>Python &amp; ML Study <span>(offline)</span></small></div>
+    <nav aria-label="Main navigation">
+      <button class="nav active" data-view="learn" aria-current="page">Learn</button>
+      <button class="nav" data-view="practice">Practice</button>
+      <button class="nav" data-view="home">Overview</button>
+      <button class="nav" data-view="progress">Progress</button>
+    </nav>
+    <div class="masthead-meta"><span><b id="header-questions">—</b> Questions</span><span><b id="header-guides">—</b> Library Guides</span></div>
+    <button class="icon-btn" id="theme-btn" aria-label="Night mode" aria-pressed="false">Night mode</button>
+  </header>
+
+  <main>
+    <section id="home" class="view standard-view">
+      <div class="overview-intro">
+        <h1>Practice Python &amp; machine learning</h1>
+        <p>Choose a topic from the question bank or look up an unfamiliar library in the guide.</p>
+        <div class="hero-actions"><button class="primary" data-go="practice">Start practice →</button><button class="text-btn" data-go="learn">Open library guide</button></div>
+      </div>
+      <div class="metrics">
+        <article><span>Question bank</span><strong id="total-questions">—</strong><small>stored locally</small></article>
+        <article><span>Libraries</span><strong id="total-libraries">—</strong><small>with explanations</small></article>
+        <article><span>Your accuracy</span><strong id="home-accuracy">0%</strong><small>across all attempts</small></article>
+      </div>
+      <div class="section-head"><h3>Practice by topic</h3><button class="text-btn" data-go="learn">Browse libraries →</button></div>
+      <div id="category-grid" class="category-grid"></div>
+    </section>
+
+    <section id="practice" class="view standard-view">
+      <div id="setup-panel" class="panel setup">
+        <h2>Plan your practice</h2><p>Pick a topic and difficulty, or sample the whole question bank.</p>
+        <div class="form-grid">
+          <label>Category<select id="category-select"><option value="">All categories</option></select></label>
+          <label>Library<select id="library-select"><option value="">All libraries</option></select></label>
+          <label>Difficulty<select id="difficulty-select"><option value="">Mixed difficulty</option><option>beginner</option><option>intermediate</option><option>advanced</option></select></label>
+          <label>Question style<select id="kind-select"><option value="">Mixed styles</option><option value="multiple_choice">Multiple choice</option><option value="self_check">Written self-check</option></select></label>
+        </div>
+        <label class="range-label">Questions <output id="count-output">10</output><input id="count-input" type="range" min="5" max="50" value="10" step="5"></label>
+        <button class="primary" id="begin-btn">Begin session →</button>
+      </div>
+      <div id="quiz-panel" class="quiz hidden">
+        <div class="quiz-top"><button class="text-btn" id="exit-btn">← Exit session</button><span id="quiz-count"></span></div>
+        <div class="progress-track"><i id="quiz-progress"></i></div>
+        <article class="question-card">
+          <div class="question-meta"><span id="q-library"></span><span id="q-difficulty"></span></div>
+          <h2 id="q-prompt" tabindex="-1"></h2>
+          <section class="question-example" aria-labelledby="example-heading">
+            <h3 id="example-heading">Sample case</h3>
+            <p id="example-scenario"></p>
+            <pre id="example-data" tabindex="0" aria-label="Sample input"></pre>
+          </section>
+          <details id="question-hint" class="question-hint">
+            <summary>Need a hint?</summary>
+            <p id="hint-text"></p>
+          </details>
+          <div id="q-input"></div>
+          <div class="question-actions">
+            <button class="primary" id="check-btn">Check answer</button>
+            <button class="text-btn" id="show-solution-btn">Show worked solution</button>
+          </div>
+          <div id="answer-box" class="answer-box hidden" aria-live="polite"></div>
+          <button class="primary hidden next-question" id="next-btn">Next question →</button>
+        </article>
+      </div>
+      <div id="result-panel" class="panel result hidden"></div>
+    </section>
+
+    <section id="learn" class="view active">
+      <div class="learn-layout">
+        <aside class="library-index" aria-labelledby="index-title">
+          <h2 id="index-title">Library index (A–Z)</h2>
+          <p><span id="index-total">—</span> Library Guides</p>
+          <input id="learn-search" type="search" aria-label="Search libraries" placeholder="Search libraries…">
+          <div id="library-list" class="library-list"></div>
+        </aside>
+        <article id="library-detail" class="library-detail" aria-busy="true"><p class="empty-state">Loading library guide…</p></article>
+      </div>
+    </section>
+
+    <section id="progress" class="view standard-view">
+      <h2>Your practice history</h2>
+      <div id="progress-metrics" class="metrics"></div>
+      <div class="progress-grid"><article class="panel"><h3>Library performance</h3><div id="library-stats"></div></article><article class="panel"><h3>Recent answers</h3><div id="recent-list"></div></article></div>
+      <div class="danger-row"><button class="secondary" id="export-btn">Export progress</button><button class="danger" id="reset-btn">Reset progress</button></div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js?v=coaching"></script>
+</body>
+</html>
